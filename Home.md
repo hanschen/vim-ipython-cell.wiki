@@ -4,6 +4,38 @@ This is a collection of tips and configuration snippets shared by users.
 Note that anyone can edit this page,
 so make sure you understand what the commands do before you add them to your `.vimrc`.
 
+## Open terminal with IPython
+
+Vim 8.1 and later and Neovim support opening a terminal directly in the text editor. Below are some examples of how to open the terminal in a vertical split, launch IPython, and set it up for `vim-slime` and `vim-ipython-cell`. Add the code snippet to your `.vimrc`.
+
+**Neovim:**
+
+```vim
+let g:slime_target = 'neovim'
+let g:slime_dont_ask_default = 1
+
+function! IPythonOpen()
+    " open a new terminal in vertical split and run IPython
+    vnew|call termopen('ipython --matplotlib')
+    file ipython " name the new buffer
+
+    " set slime target to new terminal
+    if !exists('g:slime_default_config')
+        let g:slime_default_config = {}
+    end
+    let g:slime_default_config['jobid'] = b:terminal_job_id
+
+    wincmd p " switch to the previous buffer
+endfunction
+```
+
+**Vim:**
+
+```vim
+" Not added yet - if anyone knows the equivalent for Vim, please edit this
+```
+
+To call the function, use `:call IPythonOpen()`, or bind it to a keyboard mapping.
 
 ## Automatically reload modules in IPython
 
